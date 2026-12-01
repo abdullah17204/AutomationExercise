@@ -37,10 +37,9 @@ public class LoginPage extends BasePage {
     private By ZipCodefield = By.id("zipcode");
     private By MobileNumberField = By.id("mobile_number");
     private By CreateAccountButton = By.cssSelector("[data-qa='create-account']");
-    private By AccountCreatedBanner = By.cssSelector("data-qa='account-created'");
-    private By ContinueButton = By.cssSelector("[data-qa='continue']");
-    private By Username = By.cssSelector(".fa-user");
-    private By DeleteAccountButton = By.cssSelector(".fa-trash-o");
+    private By AccountCreatedBanner = By.cssSelector("[data-qa='account-created']");
+    private By ContinueButton = By.cssSelector(".btn-primary");
+
 
     public String getNewUserBanner(){
         return getText(newUserBanner);

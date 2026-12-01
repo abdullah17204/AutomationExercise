@@ -2,6 +2,7 @@ package tests;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.AccountDeletedPage;
 import pages.HomePage;
 import pages.LoginPage;
 
@@ -12,7 +13,7 @@ public class TestCase1 extends BaseTests{
         Assert.assertTrue(homePage.CarouselVisible(), "Carousel is not visible");
         LoginPage loginPage = homePage.clickLoginLink();
         Assert.assertEquals(loginPage.getNewUserBanner(), "New User Signup!");
-        loginPage.enterNameAndEmail("JohnDoe", "john@doe.com5");  //TODO: Implement data providers!
+        loginPage.enterNameAndEmail("JohnDoe", "john@doe"+System.currentTimeMillis());  //TODO: Implement data providers!
         loginPage.clickSignUpButton();
         Assert.assertEquals(loginPage.getEnterAccountBanner(), "ENTER ACCOUNT INFORMATION");
         loginPage.fillUserInformation("Mr", "SuperSecretPassword!");
@@ -27,6 +28,10 @@ public class TestCase1 extends BaseTests{
         loginPage.clickCreateAccountButton();
         Assert.assertEquals(loginPage.getAccountCreatedBanner(), "ACCOUNT CREATED!");
         loginPage.clickContinueButton();
-        Assert.assertEquals(loginPage.getUserName(), "Logged in as John Doe");
+        Assert.assertEquals(homePage.getUserName(), "JohnDoe");
+        AccountDeletedPage accountDeletedPage= homePage.clickDeleteAccountButton();
+        Assert.assertEquals(accountDeletedPage.getAccountDeletedBanner(), "ACCOUNT DELETED!");
+        accountDeletedPage.clickContinueButton();
+        Assert.assertTrue(homePage.CarouselVisible(), "Carousel is not visible");
     }
 }

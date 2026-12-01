@@ -10,6 +10,8 @@ import java.time.Duration;
 
 public class HomePage extends BasePage {
 //    private WebDriver driver;
+    private By Username = By.cssSelector(".fa-user+b");
+    private By DeleteAccountButton = By.cssSelector(".fa-trash-o");
 
     public HomePage(WebDriver driver) {
 //        this.driver = driver;
@@ -29,6 +31,12 @@ public class HomePage extends BasePage {
     public String getUserName(){
         return getText(Username);
     }
+    public AccountDeletedPage clickDeleteAccountButton(){
+        clickButton(DeleteAccountButton);
+        return new AccountDeletedPage(driver);
+    }
+
+
     private void clickLink(String linkText) {
         driver.findElement(By.linkText(linkText)).click();
     }
