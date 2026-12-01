@@ -7,17 +7,22 @@ import pages.LoginPage;
 
 public class TestCase1 extends BaseTests{
     @Test
-    public void TestCase1(){
+    public void TestCase1() {
         HomePage homePage = new HomePage(driver);
         Assert.assertTrue(homePage.CarouselVisible(), "Carousel is not visible");
         LoginPage loginPage = homePage.clickLoginLink();
-        Assert.assertEquals(loginPage.getNewUserBanner(),"New User Signup!");
-        loginPage.enterNameAndEmail("JohnDoe","john@doe.com5");  //TODO: Implement data providers!
+        Assert.assertEquals(loginPage.getNewUserBanner(), "New User Signup!");
+        loginPage.enterNameAndEmail("JohnDoe", "john@doe.com5");  //TODO: Implement data providers!
         loginPage.clickSignUpButton();
-        Assert.assertEquals(loginPage.getEnterAccountBanner(),"ENTER ACCOUNT INFORMATION");
-        loginPage.fillUserInformation("Mr","SuperSecretPassword!");
-        loginPage.fillBirthDate("2004",2,"17");
+        Assert.assertEquals(loginPage.getEnterAccountBanner(), "ENTER ACCOUNT INFORMATION");
+        loginPage.fillUserInformation("Mr", "SuperSecretPassword!");
+        loginPage.fillBirthDate("2000", 9, "29");
         loginPage.clickNewsLetterButton();
         loginPage.clickOptInButton();
+        loginPage.fillName("John", "Doe");
+        loginPage.fillCompanyData("JohnDoe.CO", "London,3rd floor");
+        loginPage.selectCountry("United States");
+        loginPage.enterAddress("New York", "NYC", "88888");
+        loginPage.enterMobileNumber("0123456789");
     }
 }

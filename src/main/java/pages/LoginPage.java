@@ -30,6 +30,15 @@ public class LoginPage {
     private By birthDayDropDown = By.id("days");
     private By birthMonthDropDown = By.id("months");
     private By birthYearDropDown = By.id("years");
+    private By firstNameField = By.id("first_name");
+    private By lastNameField = By.id("last_name");
+    private By companyNameField = By.id("company");
+    private By addressField = By.id("address1");
+    private By CountryDropDown = By.id("country");
+    private By Statefield = By.id("state");
+    private By Cityfield = By.id("city");
+    private By ZipCodefield = By.id("zipcode");
+    private By MobileNumberField = By.id("mobile_number");
 
     public String getNewUserBanner(){
         return getBannerText(newUserBanner);
@@ -87,7 +96,25 @@ public class LoginPage {
         getDropDown(birthMonthDropDown).selectByIndex((month));
         getDropDown(birthYearDropDown).selectByValue(year);
     }
-    public void
+    public void fillName(String FirstName, String LastName){
+        enterData(firstNameField,FirstName);
+        enterData(lastNameField,LastName);
+    }
+    public void fillCompanyData(String CompanyName, String CompanyAddress){
+        enterData(companyNameField,CompanyName);
+        enterData(addressField,CompanyAddress);
+    }
+    public void selectCountry(String Country){
+        getDropDown(CountryDropDown).selectByValue(Country);
+    }
+    public void enterAddress(String State, String City, String ZipCode){
+        enterData(Statefield,State);
+        enterData(Cityfield,City);
+        enterData(ZipCodefield,ZipCode);
+    }
+    public void enterMobileNumber(String MobileNumber){
+        enterData(MobileNumberField,MobileNumber);
+    }
 
     //helper methods
     private String getBannerText(By bannerLocator){
