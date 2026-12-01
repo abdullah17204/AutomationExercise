@@ -12,8 +12,9 @@ public class TestCase1 extends BaseTests{
         Assert.assertTrue(homePage.CarouselVisible(), "Carousel is not visible");
         LoginPage loginPage = homePage.clickLoginLink();
         Assert.assertEquals(loginPage.getNewUserBanner(),"New User Signup!");
-        loginPage.enterNameAndEmail("JohnDoe","John@doe.com5");  //TODO: Implement data providers!
+        loginPage.enterNameAndEmail("JohnDoe","john@doe.com5");  //TODO: Implement data providers!
         loginPage.clickSignUpButton();
         loginPage.getEnterAccountBanner();
+        //TODO: Step 9
     }
 }
