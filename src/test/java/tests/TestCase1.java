@@ -14,7 +14,8 @@ public class TestCase1 extends BaseTests{
         Assert.assertEquals(loginPage.getNewUserBanner(),"New User Signup!");
         loginPage.enterNameAndEmail("JohnDoe","john@doe.com5");  //TODO: Implement data providers!
         loginPage.clickSignUpButton();
-        loginPage.getEnterAccountBanner();
+        Assert.assertEquals(loginPage.getEnterAccountBanner(),"ENTER ACCOUNT INFORMATION");
+        loginPage.fillUserInformation("Mr","SuperSecretPassword!");
 
     }
 }
