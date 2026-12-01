@@ -24,5 +24,9 @@ public class TestCase1 extends BaseTests{
         loginPage.selectCountry("United States");
         loginPage.enterAddress("New York", "NYC", "88888");
         loginPage.enterMobileNumber("0123456789");
+        loginPage.clickCreateAccountButton();
+        Assert.assertEquals(loginPage.getAccountCreatedBanner(), "ACCOUNT CREATED!");
+        loginPage.clickContinueButton();
+        Assert.assertEquals(loginPage.getUserName(), "Logged in as John Doe");
     }
 }

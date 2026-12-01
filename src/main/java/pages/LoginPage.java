@@ -1,21 +1,18 @@
 package pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class LoginPage {
-    private WebDriver driver;
-    private WebDriverWait wait;
+public class LoginPage extends BasePage {
+//    private WebDriver driver;
+//    private WebDriverWait wait;
     public LoginPage(WebDriver driver) {   // Constructor
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+//        this.driver = driver;
+//        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        super(driver);
     }
     private By newUserBanner = By.cssSelector(".signup-form h2");
     private By enterAccountBanner = By.cssSelector(".text-center");
@@ -39,12 +36,17 @@ public class LoginPage {
     private By Cityfield = By.id("city");
     private By ZipCodefield = By.id("zipcode");
     private By MobileNumberField = By.id("mobile_number");
+    private By CreateAccountButton = By.cssSelector("[data-qa='create-account']");
+    private By AccountCreatedBanner = By.cssSelector("data-qa='account-created'");
+    private By ContinueButton = By.cssSelector("[data-qa='continue']");
+    private By Username = By.cssSelector(".fa-user");
+    private By DeleteAccountButton = By.cssSelector(".fa-trash-o");
 
     public String getNewUserBanner(){
-        return getBannerText(newUserBanner);
+        return getText(newUserBanner);
     }
     public String getEnterAccountBanner(){
-        return getBannerText(enterAccountBanner);
+        return getText(enterAccountBanner);
     }
     public void enterNameAndEmail(String username, String email){
         enterData(signUpNameField,username);
@@ -115,29 +117,15 @@ public class LoginPage {
     public void enterMobileNumber(String MobileNumber){
         enterData(MobileNumberField,MobileNumber);
     }
+    public void clickCreateAccountButton(){
+        clickButton(CreateAccountButton);
+    }
+    public String getAccountCreatedBanner(){
+        return getText(AccountCreatedBanner);
+    }
+    public HomePage clickContinueButton(){
+        clickButton(ContinueButton);
+        return new HomePage(driver);
+    }
 
-    //helper methods
-    private String getBannerText(By bannerLocator){
-        scrollIntoView(waitForElement(bannerLocator));
-        return driver.findElement(bannerLocator).getText();
-    }
-    private void enterData(By inputFieldLocator , String inputValue){
-        scrollIntoView(waitForElement(inputFieldLocator));
-        driver.findElement(inputFieldLocator).sendKeys(inputValue);
-    }
-    private void clickButton(By buttonLocator){
-        scrollIntoView(waitForElement(buttonLocator));
-        driver.findElement(buttonLocator).click();
-    }
-    private Select getDropDown(By dropDownLocator){
-        var webElement = waitForElement(dropDownLocator);
-        scrollIntoView(webElement);
-        return new Select(webElement);
-    }
-    private void scrollIntoView(WebElement webElement){
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", webElement);
-    }
-    private WebElement waitForElement(By locator){
-        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
-    }
 }
