@@ -5,7 +5,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import javax.swing.*;
 import java.time.Duration;
 
 public class LoginPage {
@@ -22,7 +21,9 @@ public class LoginPage {
     private By signUpButton = By.cssSelector(".signup-form button");
     private By radioButtonGender1 = By.id("uniform-id_gender1");
     private By radioButtonGender2 = By.id("uniform-id_gender2");
-    private By PasswordField = By.id("password");
+    private By passwordField = By.id("password");
+    private By newsLetterButton = By.id("uniform-newsletter");
+    private By optinButton = By.id("uniform-optin");
 
     public String getNewUserBanner(){
         return getBannerText(newUserBanner);
@@ -37,7 +38,12 @@ public class LoginPage {
     public void clickSignUpButton(){
         clickButton(signUpButton);
     }
-
+    public void clickNewsLetterButton(){
+        clickButton(newsLetterButton);
+    }
+    public void clickOptinButton(){
+        clickButton(optinButton);
+    }
     /**
      * Choose prefered title while keeping the previously entered name and mail
      * @param Title Either Mr or Ms
@@ -49,7 +55,7 @@ public class LoginPage {
         }else if (Title == "Ms" || Title == "ms") {
             clickButton(radioButtonGender2);
         }
-        enterData(PasswordField,password);
+        enterData(passwordField,password);
     }
     /**
      * Used to enter Title, Name and Email Fields

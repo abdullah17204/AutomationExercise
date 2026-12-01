@@ -16,6 +16,7 @@ public class TestCase1 extends BaseTests{
         loginPage.clickSignUpButton();
         Assert.assertEquals(loginPage.getEnterAccountBanner(),"ENTER ACCOUNT INFORMATION");
         loginPage.fillUserInformation("Mr","SuperSecretPassword!");
-
+        loginPage.clickNewsLetterButton();
+        loginPage.clickOptinButton();
     }
 }
