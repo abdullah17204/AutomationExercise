@@ -9,6 +9,7 @@ public class TestCase1 extends BaseTests{
     @Test
     public void TestCase1(){
         HomePage homePage = new HomePage(driver);
+        Assert.assertTrue(homePage.CarouselVisible(), "Carousel is not visible");
         LoginPage loginPage = homePage.clickLoginLink();
         Assert.assertEquals(loginPage.getNewUserBanner(),"New User Signup!");
     }

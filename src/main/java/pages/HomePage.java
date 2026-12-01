@@ -2,6 +2,11 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class HomePage {
     private WebDriver driver;
@@ -9,14 +14,18 @@ public class HomePage {
     public HomePage(WebDriver driver) {
         this.driver = driver;
     }
-
-    private By LoginLink = By.linkText("Signup / Login");
+    private By Carousel = By.id("slider-carousel");
 
     public LoginPage clickLoginLink(){
-        clickLink(LoginLink);
+        clickLink("Signup / Login");
         return new LoginPage(driver);
     }
-    private void clickLink(By LinkTest) {
-        driver.findElement(LinkTest).click();
+    public boolean CarouselVisible(){
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(Carousel));
+        return driver.findElement(Carousel).isDisplayed();
+    }
+    private void clickLink(String linkText) {
+        driver.findElement(By.linkText(linkText)).click();
     }
 }
