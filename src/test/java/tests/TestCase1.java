@@ -1,0 +1,15 @@
+package tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import pages.HomePage;
+import pages.LoginPage;
+
+public class TestCase1 extends BaseTests{
+    @Test
+    public void TestCase1(){
+        HomePage homePage = new HomePage(driver);
+        LoginPage loginPage = homePage.clickLoginLink();
+        Assert.assertEquals(loginPage.getNewUserBanner(),"New User Signup!");
+    }
+}

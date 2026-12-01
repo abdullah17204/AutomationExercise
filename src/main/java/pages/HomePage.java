@@ -10,9 +10,9 @@ public class HomePage {
         this.driver = driver;
     }
 
-    private By LoginLink = By.linkText("Login");
+    private By LoginLink = By.linkText("Signup / Login");
 
-    private LoginPage clickLoginLink(){
+    public LoginPage clickLoginLink(){
         clickLink(LoginLink);
         return new LoginPage(driver);
     }
