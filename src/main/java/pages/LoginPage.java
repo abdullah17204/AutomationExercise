@@ -3,6 +3,7 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -23,7 +24,10 @@ public class LoginPage {
     private By radioButtonGender2 = By.id("uniform-id_gender2");
     private By passwordField = By.id("password");
     private By newsLetterButton = By.id("uniform-newsletter");
-    private By optinButton = By.id("uniform-optin");
+    private By optInButton = By.id("uniform-optin");
+    private By birthDayDropDown = By.id("days");
+    private By birthMonthDropDown = By.id("months");
+    private By birthYearDropDown = By.id("years");
 
     public String getNewUserBanner(){
         return getBannerText(newUserBanner);
@@ -41,8 +45,8 @@ public class LoginPage {
     public void clickNewsLetterButton(){
         clickButton(newsLetterButton);
     }
-    public void clickOptinButton(){
-        clickButton(optinButton);
+    public void clickOptInButton(){
+        clickButton(optInButton);
     }
     /**
      * Choose prefered title while keeping the previously entered name and mail
@@ -70,6 +74,18 @@ public class LoginPage {
         enterData(signUpEmailField,email);
     }
 
+    /**
+     * Enter user Birthdate
+     * @param year between 1900 and 2021
+     * @param month spelled out in its entirety (i.e. January, February,...etc.)
+     * @param day between 1 and 31
+     */
+    public void fillBirthDate(String year, String month, String day){
+        getDropDown(birthDayDropDown).selectByValue(day);
+        getDropDown(birthMonthDropDown).selectByValue(month);
+        getDropDown(birthYearDropDown).selectByValue(year);
+    }
+
     //helper methods
     private String getBannerText(By bannerLocator){
         wait.until(ExpectedConditions.presenceOfElementLocated(bannerLocator));
@@ -81,5 +97,9 @@ public class LoginPage {
     }
     private void clickButton(By buttonLocator){
         driver.findElement(buttonLocator).click();
+    }
+    private Select getDropDown(By dropDownLocator){
+        var webElement = wait.until(ExpectedConditions.visibilityOfElementLocated(dropDownLocator));
+        return new Select(webElement);
     }
 }
