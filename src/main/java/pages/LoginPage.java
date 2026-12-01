@@ -1,7 +1,9 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -23,8 +25,8 @@ public class LoginPage {
     private By radioButtonGender1 = By.id("uniform-id_gender1");
     private By radioButtonGender2 = By.id("uniform-id_gender2");
     private By passwordField = By.id("password");
-    private By newsLetterButton = By.id("uniform-newsletter");
-    private By optInButton = By.id("uniform-optin");
+    private By newsLetterButton = By.cssSelector("label[for=newsletter]");
+    private By optInButton = By.cssSelector("label[for=optin]");
     private By birthDayDropDown = By.id("days");
     private By birthMonthDropDown = By.id("months");
     private By birthYearDropDown = By.id("years");
@@ -77,29 +79,38 @@ public class LoginPage {
     /**
      * Enter user Birthdate
      * @param year between 1900 and 2021
-     * @param month spelled out in its entirety (i.e. January, February,...etc.)
+     * @param month by its number (ie Jan = 1, Feb = 2, etc...)
      * @param day between 1 and 31
      */
-    public void fillBirthDate(String year, String month, String day){
+    public void fillBirthDate(String year, int month, String day){
         getDropDown(birthDayDropDown).selectByValue(day);
-        getDropDown(birthMonthDropDown).selectByValue(month);
+        getDropDown(birthMonthDropDown).selectByIndex((month));
         getDropDown(birthYearDropDown).selectByValue(year);
     }
+    public void
 
     //helper methods
     private String getBannerText(By bannerLocator){
-        wait.until(ExpectedConditions.presenceOfElementLocated(bannerLocator));
+        scrollIntoView(waitForElement(bannerLocator));
         return driver.findElement(bannerLocator).getText();
     }
     private void enterData(By inputFieldLocator , String inputValue){
-        wait.until(ExpectedConditions.visibilityOfElementLocated(inputFieldLocator));
+        scrollIntoView(waitForElement(inputFieldLocator));
         driver.findElement(inputFieldLocator).sendKeys(inputValue);
     }
     private void clickButton(By buttonLocator){
+        scrollIntoView(waitForElement(buttonLocator));
         driver.findElement(buttonLocator).click();
     }
     private Select getDropDown(By dropDownLocator){
-        var webElement = wait.until(ExpectedConditions.visibilityOfElementLocated(dropDownLocator));
+        var webElement = waitForElement(dropDownLocator);
+        scrollIntoView(webElement);
         return new Select(webElement);
+    }
+    private void scrollIntoView(WebElement webElement){
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", webElement);
+    }
+    private WebElement waitForElement(By locator){
+        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 }
