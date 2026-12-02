@@ -2,7 +2,6 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -23,7 +22,7 @@ public class HomePage extends BasePage {
         clickLink("Signup / Login");
         return new LoginPage(driver);
     }
-    public boolean CarouselVisible(){
+    public boolean isCarouselVisible(){
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
         wait.until(ExpectedConditions.visibilityOfElementLocated(Carousel));
         return driver.findElement(Carousel).isDisplayed();

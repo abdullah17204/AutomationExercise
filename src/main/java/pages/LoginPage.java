@@ -1,10 +1,10 @@
 package pages;
 
+import models.UserRegistrationData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+import java.util.Objects;
 
 public class LoginPage extends BasePage {
 //    private WebDriver driver;
@@ -47,17 +47,17 @@ public class LoginPage extends BasePage {
     public String getEnterAccountBanner(){
         return getText(enterAccountBanner);
     }
-    public void enterNameAndEmail(String username, String email){
+    protected void enterNameAndEmail(String username, String email){
         enterData(signUpNameField,username);
         enterData(signUpEmailField,email);
     }
-    public void clickSignUpButton(){
+    protected void clickSignUpButton(){
         clickButton(signUpButton);
     }
-    public void clickNewsLetterButton(){
+    protected void clickNewsLetterButton(){
         clickButton(newsLetterButton);
     }
-    public void clickOptInButton(){
+    protected void clickOptInButton(){
         clickButton(optInButton);
     }
     /**
@@ -65,10 +65,10 @@ public class LoginPage extends BasePage {
      * @param Title Either Mr or Ms
      * @param password enter your password
      */
-    public void fillUserInformation(String Title,String password){
-        if (Title == "Mr" || Title == "mr") {
+    protected void fillTitleAndPassword(String Title, String password){
+        if (Objects.equals(Title, "Mr") || Objects.equals(Title, "mr")) {
             clickButton(radioButtonGender1);
-        }else if (Title == "Ms" || Title == "ms") {
+        }else if (Objects.equals(Title, "Ms") || Objects.equals(Title, "ms")) {
             clickButton(radioButtonGender2);
         }
         enterData(passwordField,password);
@@ -80,8 +80,8 @@ public class LoginPage extends BasePage {
      * @param email if you need to change the previously entered mail
      * @param password enter your password
      */
-    public void fillUserInformation(String Title,String name, String email,String password){
-        fillUserInformation(Title,password);
+    protected void fillTitleAndPassword(String Title, String name, String email, String password){
+        fillTitleAndPassword(Title,password);
         enterData(signUpNameField,name);
         enterData(signUpEmailField,email);
     }
@@ -92,31 +92,31 @@ public class LoginPage extends BasePage {
      * @param month by its number (ie Jan = 1, Feb = 2, etc...)
      * @param day between 1 and 31
      */
-    public void fillBirthDate(String year, int month, String day){
+    protected void fillBirthDate(String year, int month, String day){
         getDropDown(birthDayDropDown).selectByValue(day);
         getDropDown(birthMonthDropDown).selectByIndex((month));
         getDropDown(birthYearDropDown).selectByValue(year);
     }
-    public void fillName(String FirstName, String LastName){
+    protected void fillName(String FirstName, String LastName){
         enterData(firstNameField,FirstName);
         enterData(lastNameField,LastName);
     }
-    public void fillCompanyData(String CompanyName, String CompanyAddress){
+    protected void fillCompanyData(String CompanyName, String CompanyAddress){
         enterData(companyNameField,CompanyName);
         enterData(addressField,CompanyAddress);
     }
-    public void selectCountry(String Country){
+    protected void selectCountry(String Country){
         getDropDown(CountryDropDown).selectByValue(Country);
     }
-    public void enterAddress(String State, String City, String ZipCode){
+    protected void enterAddress(String State, String City, String ZipCode){
         enterData(Statefield,State);
         enterData(Cityfield,City);
         enterData(ZipCodefield,ZipCode);
     }
-    public void enterMobileNumber(String MobileNumber){
+    protected void enterMobileNumber(String MobileNumber){
         enterData(MobileNumberField,MobileNumber);
     }
-    public void clickCreateAccountButton(){
+    protected void clickCreateAccountButton(){
         clickButton(CreateAccountButton);
     }
     public String getAccountCreatedBanner(){
@@ -125,6 +125,25 @@ public class LoginPage extends BasePage {
     public HomePage clickContinueButton(){
         clickButton(ContinueButton);
         return new HomePage(driver);
+    }
+
+    //public methods to be called
+
+    public void startAccountCreation (UserRegistrationData user){
+        enterNameAndEmail(user.name(),user.email());
+        clickSignUpButton();
+    }
+    public void fillUserInfo(UserRegistrationData user) {
+        fillTitleAndPassword(user.title(), user.password());
+        fillBirthDate(user.birthYear(), user.birthMonth(), user.birthDay());
+        clickNewsLetterButton();
+        clickOptInButton();
+        fillName(user.firstName(), user.lastName());
+        fillCompanyData(user.company(), user.address());
+        selectCountry(user.country());
+        enterAddress(user.state(),user.city() , user.zipcode());
+        enterMobileNumber(user.mobileNumber());
+        clickCreateAccountButton();
     }
 
 }
