@@ -19,6 +19,7 @@ public class LoginPage extends BasePage {
     private By enterAccountBanner = By.cssSelector(".text-center");
     private By signUpNameField = By.cssSelector(".signup-form input[name=name]");
     private By signUpEmailField = By.cssSelector(".signup-form input[name=email]");
+    private By incorrectEmailPasswordMessage = By.cssSelector(".col-sm-4 p");
     private By loginEmailField = By.cssSelector("[data-qa='login-email']");
     private By loginPasswordField = By.cssSelector("[data-qa='login-password']");
     private By loginButton = By.cssSelector("[data-qa='login-button']");
@@ -61,6 +62,9 @@ public class LoginPage extends BasePage {
         enterData(loginPasswordField,password);
         clickButton(loginButton);
         return new HomePage(driver);
+    }
+    public String getincorrectEmailPasswordMessage(){
+        return getText(incorrectEmailPasswordMessage);
     }
     protected void clickSignUpButton(){
         clickButton(signUpButton);
