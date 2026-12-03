@@ -19,6 +19,9 @@ public class LoginPage extends BasePage {
     private By enterAccountBanner = By.cssSelector(".text-center");
     private By signUpNameField = By.cssSelector(".signup-form input[name=name]");
     private By signUpEmailField = By.cssSelector(".signup-form input[name=email]");
+    private By loginEmailField = By.cssSelector("[data-qa='login-email']");
+    private By loginPasswordField = By.cssSelector("[data-qa='login-password']");
+    private By loginButton = By.cssSelector("[data-qa='login-button']");
     private By signUpButton = By.cssSelector(".signup-form button");
     private By radioButtonGender1 = By.id("uniform-id_gender1");
     private By radioButtonGender2 = By.id("uniform-id_gender2");
@@ -52,6 +55,12 @@ public class LoginPage extends BasePage {
     protected void enterNameAndEmail(String username, String email){
         enterData(signUpNameField,username);
         enterData(signUpEmailField,email);
+    }
+    public HomePage enterEmailAndPassword(String email, String password){
+        enterData(loginEmailField,email);
+        enterData(loginPasswordField,password);
+        clickButton(loginButton);
+        return new HomePage(driver);
     }
     protected void clickSignUpButton(){
         clickButton(signUpButton);

@@ -12,7 +12,7 @@ public class TestCase2 extends BaseTests{
         UserRegistrationData userRegistrationData //All data needed for account creation
                 = new UserRegistrationData("Testtest","Test@tests","Mr","Testtest123", "11"
                 ,11,"2011",false,false,"Test","test",
-                "Test.co","Testville","Testionia","Tests","NTC","11111","0123456789");
+                "Test.co","Testville","India","Tests","NTC","11111","0123456789");
 
         HomePage homePage = new HomePage(driver);
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //3. Verify that home page is visible successfully
