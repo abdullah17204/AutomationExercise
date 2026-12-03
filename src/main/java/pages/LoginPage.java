@@ -15,6 +15,7 @@ public class LoginPage extends BasePage {
         super(driver);
     }
     private By newUserBanner = By.cssSelector(".signup-form h2");
+    private By loginBanner = By.cssSelector(".login-form h2");
     private By enterAccountBanner = By.cssSelector(".text-center");
     private By signUpNameField = By.cssSelector(".signup-form input[name=name]");
     private By signUpEmailField = By.cssSelector(".signup-form input[name=email]");
@@ -44,6 +45,7 @@ public class LoginPage extends BasePage {
     public String getNewUserBanner(){
         return getText(newUserBanner);
     }
+    public String getLoginBanner(){return getText(loginBanner);}
     public String getEnterAccountBanner(){
         return getText(enterAccountBanner);
     }

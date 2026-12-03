@@ -3,11 +3,15 @@ package tests;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
+import pages.LoginPage;
 
 public class TestCase2 extends BaseTests{
     @Test
     public void testCaseTwo(){
         HomePage homePage = new HomePage(driver);
-        Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //
+        Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //3. Verify that home page is visible successfully
+
+        LoginPage loginPage = homePage.clickLoginLink();
+        Assert.assertEquals(loginPage.getLoginBanner(),"Login to your account"); //5. Verify 'Login to your account' is visible
     }
 }
