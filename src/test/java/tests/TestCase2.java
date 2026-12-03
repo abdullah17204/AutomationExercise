@@ -1,5 +1,6 @@
 package tests;
 
+import models.UserRegistrationData;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
@@ -8,10 +9,17 @@ import pages.LoginPage;
 public class TestCase2 extends BaseTests{
     @Test
     public void testCaseTwo(){
+        UserRegistrationData userRegistrationData //All data needed for account creation
+                = new UserRegistrationData("Testtest","Test@tests","Mr","Testtest123", "11"
+                ,11,"2011",false,false,"Test","test",
+                "Test.co","Testville","Testionia","Tests","NTC","11111","0123456789");
+
         HomePage homePage = new HomePage(driver);
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //3. Verify that home page is visible successfully
 
         LoginPage loginPage = homePage.clickLoginLink();
         Assert.assertEquals(loginPage.getLoginBanner(),"Login to your account"); //5. Verify 'Login to your account' is visible
+
+
     }
 }
