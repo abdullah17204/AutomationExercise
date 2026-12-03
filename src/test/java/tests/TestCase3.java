@@ -9,11 +9,7 @@ import pages.LoginPage;
 public class TestCase3 extends BaseTests{
     @Test
     public void testCaseThree(){
-        UserRegistrationData userRegistrationData //All data needed for account creation
-                = new UserRegistrationData("Testtest","Test@tests","Mr","Testtest123", "11"
-                ,11,"2011",false,false,"Test","test",
-                "Test.co","Testville","India","Tests","NTC","11111","0123456789");
-
+        UserRegistrationData userRegistrationData = UserRegistrationData.validUser();
         HomePage homePage = new HomePage(driver);
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //3. Verify that home page is visible successfully
 

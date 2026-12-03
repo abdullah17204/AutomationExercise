@@ -10,12 +10,7 @@ import pages.LoginPage;
 public class TestCase1 extends BaseTests{
     @Test
     public void TestCaseOne() {
-        UserRegistrationData userRegistrationData //All data needed for account creation
-                = new UserRegistrationData("JohnDoe", "John@doe"+System.currentTimeMillis(),
-                "Mr","SuperSecret","16",8,"2000",true,
-                true,"John","Doe","JohnDoe.ltm","London,3rd floor","United States",
-                "New York","NYC","99999","0123456789");
-
+        UserRegistrationData userRegistrationData = UserRegistrationData.newUser();
         HomePage homePage = new HomePage(driver);
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //3. Verify that home page is visible successfully
 
