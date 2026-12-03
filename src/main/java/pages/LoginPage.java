@@ -53,7 +53,7 @@ public class LoginPage extends BasePage {
     public String getEnterAccountBanner(){
         return getText(enterAccountBanner);
     }
-    protected void enterNameAndEmail(String username, String email){
+    public void enterNameAndEmail(String username, String email){
         enterData(signUpNameField,username);
         enterData(signUpEmailField,email);
     }
@@ -66,13 +66,13 @@ public class LoginPage extends BasePage {
     public String getincorrectEmailPasswordMessage(){
         return getText(incorrectEmailPasswordMessage);
     }
-    protected void clickSignUpButton(){
+    public void clickSignUpButton(){
         clickButton(signUpButton);
     }
-    protected void clickNewsLetterButton(){
+    public void clickNewsLetterButton(){
         clickButton(newsLetterButton);
     }
-    protected void clickOptInButton(){
+    public void clickOptInButton(){
         clickButton(optInButton);
     }
     /**
@@ -80,7 +80,7 @@ public class LoginPage extends BasePage {
      * @param Title Either Mr or Ms
      * @param password enter your password
      */
-    protected void fillTitleAndPassword(String Title, String password){
+    public void fillTitleAndPassword(String Title, String password){
         if (Objects.equals(Title, "Mr") || Objects.equals(Title, "mr")) {
             clickButton(radioButtonGender1);
         }else if (Objects.equals(Title, "Ms") || Objects.equals(Title, "ms")) {
@@ -95,7 +95,7 @@ public class LoginPage extends BasePage {
      * @param email if you need to change the previously entered mail
      * @param password enter your password
      */
-    protected void fillTitleAndPassword(String Title, String name, String email, String password){
+    public void fillTitleAndPassword(String Title, String name, String email, String password){
         fillTitleAndPassword(Title,password);
         enterData(signUpNameField,name);
         enterData(signUpEmailField,email);
@@ -107,31 +107,31 @@ public class LoginPage extends BasePage {
      * @param month by its number (ie Jan = 1, Feb = 2, etc...)
      * @param day between 1 and 31
      */
-    protected void fillBirthDate(String year, int month, String day){
+    public void fillBirthDate(String year, int month, String day){
         getDropDown(birthDayDropDown).selectByValue(day);
         getDropDown(birthMonthDropDown).selectByIndex((month));
         getDropDown(birthYearDropDown).selectByValue(year);
     }
-    protected void fillName(String FirstName, String LastName){
+    public void fillName(String FirstName, String LastName){
         enterData(firstNameField,FirstName);
         enterData(lastNameField,LastName);
     }
-    protected void fillCompanyData(String CompanyName, String CompanyAddress){
+    public void fillCompanyData(String CompanyName, String CompanyAddress){
         enterData(companyNameField,CompanyName);
         enterData(addressField,CompanyAddress);
     }
-    protected void selectCountry(String Country){
+    public void selectCountry(String Country){
         getDropDown(CountryDropDown).selectByValue(Country);
     }
-    protected void enterAddress(String State, String City, String ZipCode){
+    public void enterAddress(String State, String City, String ZipCode){
         enterData(Statefield,State);
         enterData(Cityfield,City);
         enterData(ZipCodefield,ZipCode);
     }
-    protected void enterMobileNumber(String MobileNumber){
+    public void enterMobileNumber(String MobileNumber){
         enterData(MobileNumberField,MobileNumber);
     }
-    protected void clickCreateAccountButton(){
+    public void clickCreateAccountButton(){
         clickButton(CreateAccountButton);
     }
     public String getAccountCreatedBanner(){
