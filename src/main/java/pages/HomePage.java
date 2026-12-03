@@ -11,6 +11,7 @@ public class HomePage extends BasePage {
 //    private WebDriver driver;
     private By Username = By.cssSelector(".fa-user+b");
     private By DeleteAccountButton = By.cssSelector(".fa-trash-o");
+    private By logoutButton = By.linkText("Logout");
 
     public HomePage(WebDriver driver) {
 //        this.driver = driver;
@@ -20,6 +21,10 @@ public class HomePage extends BasePage {
 
     public LoginPage clickLoginLink(){
         clickLink("Signup / Login");
+        return new LoginPage(driver);
+    }
+    public LoginPage clickLogoutLink(){
+        clickLink("Logout");
         return new LoginPage(driver);
     }
     public boolean isCarouselVisible(){
