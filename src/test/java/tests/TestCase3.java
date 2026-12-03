@@ -18,7 +18,7 @@ public class TestCase3 extends BaseTests{
 
         loginPage.enterEmailAndPassword(userRegistrationData.email()+System.currentTimeMillis(),
                 userRegistrationData.password()+System.currentTimeMillis());
-        Assert.assertEquals(loginPage.getincorrectEmailPasswordMessage(),
+        Assert.assertEquals(loginPage.getErrorMessage(),
                 "Your email or password is incorrect!"); //8. Verify error 'Your email or password is incorrect!' is visible
     }
 }

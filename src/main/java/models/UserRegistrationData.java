@@ -62,6 +62,6 @@ public record UserRegistrationData(
                 "NTC",
                 "11111",
                 "0123456789"
-        )
+        );
     }
 }
