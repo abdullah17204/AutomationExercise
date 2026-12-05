@@ -23,9 +23,14 @@ public class HomePage extends BasePage {
         clickLink("Signup / Login");
         return new LoginPage(driver);
     }
-    public ContactUsPage clickContactUsPage(){
+    public ContactUsPage clickContactUsLink(){
         clickLink("Contact us");
         return new ContactUsPage(driver);
+    }
+
+    public TestCasesPage clickCasesLink(){
+        clickLink("Test Cases");
+        return new TestCasesPage(driver);
     }
     public LoginPage clickLogoutLink(){
         clickLink("Logout");
