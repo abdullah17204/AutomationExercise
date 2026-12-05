@@ -20,7 +20,7 @@ public class ContactUsPage extends BasePage{
     private By uploadField = By.cssSelector("[type=file]");
     private By submitButton = By.cssSelector("[data-qa='submit-button']");
     private By successMessage = By.cssSelector(".status.alert-success");
-    private By homeBUtton =  By.cssSelector(".btn-success");
+    private By homeButton =  By.cssSelector(".btn-success");
 
     public Boolean isInTouchBannerVisible(){
         return (getText(inTouchBanner).equals("Get In Touch"));
@@ -52,7 +52,7 @@ public class ContactUsPage extends BasePage{
         return (getText(successMessage).equals("Success"));
     }
     public HomePage clickHomeButton(){
-        clickButton(homeBUtton);
+        clickButton(homeButton);
         return new HomePage(driver);
     }
 }
