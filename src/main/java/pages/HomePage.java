@@ -23,6 +23,10 @@ public class HomePage extends BasePage {
         clickLink("Signup / Login");
         return new LoginPage(driver);
     }
+    public ContactUsPage clickContactUsPage(){
+        clickLink("Contact Us");
+        return new ContactUsPage(driver);
+    }
     public LoginPage clickLogoutLink(){
         clickLink("Logout");
         return new LoginPage(driver);
@@ -42,6 +46,7 @@ public class HomePage extends BasePage {
 
 
     private void clickLink(String linkText) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText(linkText)));
         driver.findElement(By.linkText(linkText)).click();
     }
 }
