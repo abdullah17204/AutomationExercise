@@ -13,8 +13,8 @@ public class ProductsPage extends BasePage{
     public boolean isProductsBannerDisplayed(){
         return driver.findElement(allProductsBanner).isDisplayed();
     }
-    public ProductDetail1 clickviewProduct (){
+    public ProductDetail1Page clickviewProduct (){
         clickButton(viewProduct);
-        return new ProductDetail1(driver);
+        return new ProductDetail1Page(driver);
     }
 }

@@ -40,4 +40,7 @@ public class BasePage {
     protected WebElement waitForElement(By locator){
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
+    protected boolean isElementVisible(By locator){
+        return waitForElement(locator).isDisplayed();
+    }
 }
