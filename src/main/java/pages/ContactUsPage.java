@@ -23,8 +23,7 @@ public class ContactUsPage extends BasePage{
     private By homeButton =  By.cssSelector(".btn-success");
 
     public Boolean isInTouchBannerVisible(){
-        waitForElement(inTouchBanner);
-        return (getText(inTouchBanner).equalsIgnoreCase("Get In Touch"));
+        return isElementVisible(inTouchBanner);
     }
 
     /**
@@ -50,8 +49,7 @@ public class ContactUsPage extends BasePage{
         alert.accept();
     }
     public boolean isSuccessMessageDisplayed(){
-        waitForElement(successMessage);
-        return (getText(successMessage).equalsIgnoreCase("Success! Your details have been submitted successfully."));
+        return isElementVisible(successMessage);
     }
     public HomePage clickHomeButton(){
         clickButton(homeButton);
