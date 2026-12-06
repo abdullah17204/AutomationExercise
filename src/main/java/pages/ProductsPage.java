@@ -8,7 +8,13 @@ public class ProductsPage extends BasePage{
         super(driver);
     }
     private By allProductsBanner = By.cssSelector(".features_items h2.title");
+    private By viewProduct = By.cssSelector("a[href='/product_details/1']");
+
     public boolean isProductsBannerDisplayed(){
         return driver.findElement(allProductsBanner).isDisplayed();
+    }
+    public ProductDetail1 clickviewProduct (){
+        clickButton(viewProduct);
+        return new ProductDetail1(driver);
     }
 }
