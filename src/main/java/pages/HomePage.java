@@ -25,34 +25,27 @@ public class HomePage extends BasePage {
     private By Carousel = By.id("slider-carousel");
 
     public LoginPage clickLoginLink(){
-        waitForElement(signupLink);
-        driver.findElement(signupLink).click();
+        clickButton(signupLink);
         return new LoginPage(driver);
     }
     public ContactUsPage clickContactUsLink(){
-        waitForElement(contactUsLink);
-        driver.findElement(contactUsLink).click();
+        clickButton(contactUsLink);
         return new ContactUsPage(driver);
     }
     public ProductsPage clickProductsLink(){
-        waitForElement(productsLink);
-        driver.findElement(productsLink).click();
+        clickButton(productsLink);
         return new ProductsPage(driver);
     }
     public TestCasesPage clickCasesLink(){
-        waitForElement(testCasesLink);
-        driver.findElement(testCasesLink).click();
+        clickButton(testCasesLink);
         return new TestCasesPage(driver);
     }
     public LoginPage clickLogoutLink(){
-        waitForElement(logOutLink);
-        driver.findElement(logOutLink).click();
+        clickButton(logOutLink);
         return new LoginPage(driver);
     }
     public boolean isCarouselVisible(){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(Carousel));
-        return driver.findElement(Carousel).isDisplayed();
+        return  isElementVisible(Carousel);
     }
     public String getUserName(){
         return getText(Username);
