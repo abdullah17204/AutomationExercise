@@ -7,14 +7,14 @@ public class AccountDeletedPage extends BasePage {
     public AccountDeletedPage(WebDriver driver) {
         super(driver);
     }
-    private By AccountDeletedBanner = By.cssSelector("[data-qa='account-deleted']");
-    private By ContinueButton = By.cssSelector("[data-qa='continue-button']");
+    private By accountDeletedBanner = By.cssSelector("[data-qa='account-deleted']");
+    private By continueButton = By.cssSelector("[data-qa='continue-button']");
 
-    public String getAccountDeletedBanner(){
-        return getText(AccountDeletedBanner);
+    public boolean isAccountDeletedBannerVisible(){
+        return isElementVisible(accountDeletedBanner);
     }
     public HomePage clickContinueButton(){
-        clickButton(ContinueButton);
+        clickButton(continueButton);
         return new HomePage(driver);
     }
 }

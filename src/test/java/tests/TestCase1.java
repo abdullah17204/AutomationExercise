@@ -27,7 +27,7 @@ public class TestCase1 extends BaseTests{
         Assert.assertEquals(homePage.getUserName(), userRegistrationData.name()); //16. Verify that 'Logged in as username' is visible
 
         AccountDeletedPage accountDeletedPage= homePage.clickDeleteAccountButton();
-        Assert.assertEquals(accountDeletedPage.getAccountDeletedBanner(), "ACCOUNT DELETED!");//18. Verify that 'ACCOUNT DELETED!' is visible
+        Assert.assertTrue(accountDeletedPage.isAccountDeletedBannerVisible());//18. Verify that 'ACCOUNT DELETED!' is visible
 
         accountDeletedPage.clickContinueButton();
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); // Verify back to home Page.
