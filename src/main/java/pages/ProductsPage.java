@@ -11,7 +11,7 @@ public class ProductsPage extends BasePage{
     private By viewProduct = By.cssSelector("a[href='/product_details/1']");
 
     public boolean isProductsBannerDisplayed(){
-        return driver.findElement(allProductsBanner).isDisplayed();
+        return isElementVisible(allProductsBanner);
     }
     public ProductDetail1Page clickviewProduct (){
         clickButton(viewProduct);

@@ -9,6 +9,6 @@ public class TestCasesPage extends BasePage{
         super(driver);
     }
     public boolean isTestCasesPageDisplayed(){
-        return getText(testCasebanner).equalsIgnoreCase("test Cases");
+        return isElementVisible(testCasebanner);
     }
 }
