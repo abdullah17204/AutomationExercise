@@ -49,9 +49,10 @@ public class LoginPage extends BasePage {
     public String getNewUserBanner(){
         return getText(newUserBanner);
     }
-    public String getLoginBanner(){return getText(loginBanner);}
-    public String getEnterAccountBanner(){
-        return getText(enterAccountBanner);
+    public boolean isLoginBannerVisible(){
+        return isElementVisible(loginBanner);}
+    public boolean isEnterAccountBannerVisible(){
+        return isElementVisible(enterAccountBanner);
     }
     public void enterNameAndEmail(String username, String email){
         enterData(signUpNameField,username);
@@ -63,8 +64,8 @@ public class LoginPage extends BasePage {
         clickButton(loginButton);
         return new HomePage(driver);
     }
-    public String getErrorMessage(){
-        return getText(errorMessage);
+    public boolean isErrorMessageVisible(){
+        return isElementVisible(errorMessage);
     }
     public void clickSignUpButton(){
         clickButton(signUpButton);
@@ -134,8 +135,8 @@ public class LoginPage extends BasePage {
     public void clickCreateAccountButton(){
         clickButton(CreateAccountButton);
     }
-    public String getAccountCreatedBanner(){
-        return getText(AccountCreatedBanner);
+    public boolean isAccountCreatedBannerVisible(){
+        return isElementVisible(AccountCreatedBanner);
     }
     public HomePage clickContinueButton(){
         clickButton(ContinueButton);

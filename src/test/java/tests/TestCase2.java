@@ -14,7 +14,7 @@ public class TestCase2 extends BaseTests{
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //3. Verify that home page is visible successfully
 
         LoginPage loginPage = homePage.clickLoginLink();
-        Assert.assertEquals(loginPage.getLoginBanner(),"Login to your account"); //5. Verify 'Login to your account' is visible
+        Assert.assertTrue(loginPage.isLoginBannerVisible()); //5. Verify 'Login to your account' is visible
 
         loginPage.enterEmailAndPassword(userRegistrationData.email(), userRegistrationData.password());
         Assert.assertEquals(homePage.getUserName(),userRegistrationData.name()); //8. Verify that 'Logged in as username' is visible

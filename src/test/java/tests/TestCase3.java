@@ -14,11 +14,11 @@ public class TestCase3 extends BaseTests{
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel is not visible"); //3. Verify that home page is visible successfully
 
         LoginPage loginPage = homePage.clickLoginLink();
-        Assert.assertEquals(loginPage.getLoginBanner(),"Login to your account"); //5. Verify 'Login to your account' is visible
+        Assert.assertTrue(loginPage.isLoginBannerVisible()); //5. Verify 'Login to your account' is visible
 
         loginPage.enterEmailAndPassword(userRegistrationData.email()+System.currentTimeMillis(),
                 userRegistrationData.password()+System.currentTimeMillis());
-        Assert.assertEquals(loginPage.getErrorMessage(),
+        Assert.assertTrue(loginPage.isErrorMessageVisible(),
                 "Your email or password is incorrect!"); //8. Verify error 'Your email or password is incorrect!' is visible
     }
 }

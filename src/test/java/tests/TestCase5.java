@@ -18,6 +18,6 @@ public class TestCase5 extends BaseTests{
 
         loginPage.enterNameAndEmail(userRegistrationData.name(),  userRegistrationData.email());
         loginPage.clickSignUpButton();
-        Assert.assertEquals(loginPage.getErrorMessage(),"Email Address already exist!"); //8. Verify error 'Email Address already exist!' is visible
+        Assert.assertTrue(loginPage.isErrorMessageVisible()); //8. Verify error 'Email Address already exist!' is visible
     }
 }

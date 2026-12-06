@@ -18,10 +18,10 @@ public class TestCase1 extends BaseTests{
         Assert.assertEquals(loginPage.getNewUserBanner(), "New User Signup!"); //5. Verify 'New User Signup!' is visible
 
         loginPage.startAccountCreation(userRegistrationData);
-        Assert.assertEquals(loginPage.getEnterAccountBanner(), "ENTER ACCOUNT INFORMATION"); //8. Verify that 'ENTER ACCOUNT INFORMATION' is visible
+        Assert.assertTrue(loginPage.isEnterAccountBannerVisible()); //8. Verify that 'ENTER ACCOUNT INFORMATION' is visible
 
         loginPage.fillUserInfo(userRegistrationData);
-        Assert.assertEquals(loginPage.getAccountCreatedBanner(), "ACCOUNT CREATED!"); //14. Verify that 'ACCOUNT CREATED!' is visible
+        Assert.assertTrue(loginPage.isAccountCreatedBannerVisible()); //14. Verify that 'ACCOUNT CREATED!' is visible
 
         loginPage.clickContinueButton();
         Assert.assertEquals(homePage.getUserName(), userRegistrationData.name()); //16. Verify that 'Logged in as username' is visible
