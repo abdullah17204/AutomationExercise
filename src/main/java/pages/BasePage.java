@@ -41,6 +41,7 @@ public class BasePage {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
     protected boolean isElementVisible(By locator){
-        return waitForElement(locator).isDisplayed();
+        scrollIntoView(waitForElement(locator));
+        return driver.findElement(locator).isDisplayed();
     }
 }
