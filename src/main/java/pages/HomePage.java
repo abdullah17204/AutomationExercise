@@ -52,7 +52,6 @@ public class HomePage extends BasePage {
         return  isElementVisible(Carousel);
     }
     public boolean isSubscriptionTextVisible(){
-        scrollIntoView(waitForElement(subscribtionText));
         return isElementVisible(subscribtionText);}
     public void subscribe(String subscriptionMail){
         driver.findElement(subscribtionMailField).sendKeys(subscriptionMail);
