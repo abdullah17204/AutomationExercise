@@ -11,7 +11,9 @@ public class TestCase9 extends BaseTests{
     public void testCase8(){
         HomePage homePage = new HomePage(driver);
         ProductsPage productsPage = homePage.clickProductsLink();
-        Assert.assertEquals(productsPage.getProductsBanner(),"Searched Products");
+        Assert.assertEquals(productsPage.getProductsBanner(),"ALL PRODUCTS");
         productsPage.searchProduct("shirt");
+        Assert.assertEquals(productsPage.getProductsBanner(),"SEARCHED PRODUCTS");
+
     }
 }
