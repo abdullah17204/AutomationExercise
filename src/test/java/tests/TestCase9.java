@@ -11,9 +11,7 @@ public class TestCase9 extends BaseTests{
     public void testCase8(){
         HomePage homePage = new HomePage(driver);
         ProductsPage productsPage = homePage.clickProductsLink();
-        Assert.assertTrue(productsPage.isProductsBannerDisplayed());
-        ProductDetail1Page productDetail1Page = productsPage.clickviewProduct();
-        Assert.assertTrue(productDetail1Page.areProductDetailsVisible(),
-                "One or more product details (name, category, price, availability, condition, brand) are not visible.");
+        Assert.assertEquals(productsPage.getProductsBanner(),"Searched Products");
+        productsPage.searchProduct("shirt");
     }
 }

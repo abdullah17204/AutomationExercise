@@ -11,7 +11,7 @@ public class TestCase8 extends BaseTests{
     public void testCase8(){
         HomePage homePage = new HomePage(driver);
         ProductsPage productsPage = homePage.clickProductsLink();
-        Assert.assertTrue(productsPage.isProductsBannerDisplayed());
+        Assert.assertEquals(productsPage.getProductsBanner(),"ALL PRODUCTS");
         ProductDetail1Page productDetail1Page = productsPage.clickviewProduct();
         Assert.assertTrue(productDetail1Page.areProductDetailsVisible(),
                 "One or more product details (name, category, price, availability, condition, brand) are not visible.");
