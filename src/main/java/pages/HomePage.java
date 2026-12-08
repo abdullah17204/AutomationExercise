@@ -11,7 +11,6 @@ public class HomePage extends BasePage {
 //    private WebDriver driver;
     private By Username = By.cssSelector(".fa-user+b");
     private By DeleteAccountButton = By.cssSelector(".fa-trash-o");
-//    private By logoutButton = By.linkText("Logout");
     private By productsLink = By.cssSelector("a[href='/products']");
     private By signupLink = By.cssSelector("a[href='/login']");
     private By logOutLink = By.cssSelector("a[href='/logout']");
@@ -21,13 +20,11 @@ public class HomePage extends BasePage {
     private By subscribtionMailField = By.cssSelector("[type='email']");
     private By subscribtionButton = By.cssSelector("[type='submit']");
     private By subscribtionSuccess = By.id("success-subscribe");
-
-    public HomePage(WebDriver driver) {
-//        this.driver = driver;
-        super(driver);
-    }
     private By Carousel = By.id("slider-carousel");
 
+    public HomePage(WebDriver driver) {
+        super(driver);
+    }
     public LoginPage clickLoginLink(){
         clickButton(signupLink);
         return new LoginPage(driver);
@@ -51,16 +48,19 @@ public class HomePage extends BasePage {
     public boolean isCarouselVisible(){
         return  isElementVisible(Carousel);
     }
-    public boolean isSubscriptionTextVisible(){
-        return isElementVisible(subscribtionText);}
+
+    public boolean isSubscriptionTextVisible(){return isElementVisible(subscribtionText);}
+
     public void subscribe(String subscriptionMail){
         driver.findElement(subscribtionMailField).sendKeys(subscriptionMail);
         clickButton(subscribtionButton);
     }
+
     public boolean isSubscribed(){
         wait.until(ExpectedConditions.visibilityOfElementLocated(subscribtionSuccess));
         return  isElementVisible(subscribtionSuccess);
     }
+
     public String getUserName(){
         return getText(Username);
     }
@@ -68,10 +68,4 @@ public class HomePage extends BasePage {
         clickButton(DeleteAccountButton);
         return new AccountDeletedPage(driver);
     }
-
-
-//    private void clickLink(String linkText) {
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText(linkText)));
-//        driver.findElement(By.partialLinkText(linkText)).click();
-//    }
 }
