@@ -44,4 +44,7 @@ public class BasePage {
         scrollIntoView(waitForElement(locator));
         return driver.findElement(locator).isDisplayed();
     }
+    public FooterComponent footer() {
+        return new FooterComponent(driver);
+    }
 }
