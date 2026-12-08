@@ -16,6 +16,7 @@ public class HomePage extends BasePage {
     private By logOutLink = By.cssSelector("a[href='/logout']");
     private By testCasesLink = By.cssSelector("a[href='/test_cases']");
     private By contactUsLink = By.cssSelector("a[href='/contact_us']");
+    private By cartLink = By.cssSelector("a[href='/view_cart']");
     private By Carousel = By.id("slider-carousel");
 
     public HomePage(WebDriver driver) {
@@ -40,6 +41,10 @@ public class HomePage extends BasePage {
     public LoginPage clickLogoutLink(){
         clickButton(logOutLink);
         return new LoginPage(driver);
+    }
+    public CartPage clickCartPage(){
+        clickButton(cartLink);
+        return new CartPage(driver);
     }
     public boolean isCarouselVisible(){
         return  isElementVisible(Carousel);
