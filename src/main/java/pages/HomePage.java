@@ -16,10 +16,6 @@ public class HomePage extends BasePage {
     private By logOutLink = By.cssSelector("a[href='/logout']");
     private By testCasesLink = By.cssSelector("a[href='/test_cases']");
     private By contactUsLink = By.cssSelector("a[href='/contact_us']");
-    private By subscribtionText = By.cssSelector(".single-widget h2");
-    private By subscribtionMailField = By.cssSelector("[type='email']");
-    private By subscribtionButton = By.cssSelector("[type='submit']");
-    private By subscribtionSuccess = By.id("success-subscribe");
     private By Carousel = By.id("slider-carousel");
 
     public HomePage(WebDriver driver) {
@@ -47,18 +43,6 @@ public class HomePage extends BasePage {
     }
     public boolean isCarouselVisible(){
         return  isElementVisible(Carousel);
-    }
-
-    public boolean isSubscriptionTextVisible(){return isElementVisible(subscribtionText);}
-
-    public void subscribe(String subscriptionMail){
-        driver.findElement(subscribtionMailField).sendKeys(subscriptionMail);
-        clickButton(subscribtionButton);
-    }
-
-    public boolean isSubscribed(){
-        wait.until(ExpectedConditions.visibilityOfElementLocated(subscribtionSuccess));
-        return  isElementVisible(subscribtionSuccess);
     }
 
     public String getUserName(){
