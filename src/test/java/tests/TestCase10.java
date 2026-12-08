@@ -11,8 +11,9 @@ public class TestCase10 extends BaseTests {
         HomePage homePage = new HomePage(driver);
         UserRegistrationData userRegistrationData = UserRegistrationData.validUser();
         Assert.assertTrue(homePage.isCarouselVisible(), "Carousel isn't visible");
-        Assert.assertTrue(homePage.isSubscriptionTextVisible(), "Subscription text isn't visible");
-        homePage.subscribe(userRegistrationData.email());
-        Assert.assertTrue(homePage.isSubscribed(), "Subscription failed");
+
+        Assert.assertTrue(homePage.footer().isSubscriptionTextVisible(), "Subscription text isn't visible");
+        homePage.footer().subscribe(userRegistrationData.email());
+        Assert.assertTrue(homePage.footer().isSubscribed(), "Subscription failed");
     }
 }
